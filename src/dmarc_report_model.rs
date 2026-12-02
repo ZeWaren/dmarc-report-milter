@@ -14,6 +14,16 @@ where
     T::deserialize(text.as_str().into_deserializer())
 }
 
+/// Same as `text_element`, for an enum whose element may be missing from the document:
+fn optional_text_element<'de, T, D>(deserializer: D) -> Result<Option<T>, D::Error>
+where
+    T: Deserialize<'de>,
+    D: Deserializer<'de>,
+{
+    let text = String::deserialize(deserializer)?;
+    T::deserialize(text.as_str().into_deserializer()).map(Some)
+}
+
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename = "DateRangeType")]
 pub struct DateRangeType {
@@ -61,8 +71,8 @@ pub struct PolicyPublishedType {
     pub aspf: AlignmentType,
     #[serde(deserialize_with = "text_element")]
     pub p: DispositionType,
-    #[serde(deserialize_with = "text_element")]
-    pub sp: DispositionType,
+    #[serde(default, deserialize_with = "optional_text_element", skip_serializing_if = "Option::is_none")]
+    pub sp: Option<DispositionType>,
     pub pct: i64,
 }
 

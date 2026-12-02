@@ -83,6 +83,19 @@ mod tests {
     }
 
     #[test]
+    fn it_dmarc_report_without_sp() -> Result<(), Box<dyn Error>> {
+        // Some providers (e.g. Yahoo) omit the subdomain policy in <policy_published>.
+        // The report must still be parsed and discarded when it reports no failure:
+        let message: String = fs::read_to_string("tests/dmarc_reports/report_without_sp.xml")?;
+        let document: Feedback = from_str(message.as_str()).unwrap();
+        assert!(document.policy_published.sp.is_none());
+        let result = check_dmarc_record(&document, &document.record[0]);
+        assert!(result.result);
+        assert_eq!(result.syslog_message, "DMARC report from \"Example Mail Provider\" for lists.example.net[203.0.113.42] matched 1 messages between 2024-10-10 00:00:00 UTC and 2024-10-11 00:00:00 UTC, and doesn't report any failure.");
+        Ok(())
+    }
+
+    #[test]
     fn it_read_garbage_bytes() -> Result<(), Box<dyn Error>> {
         // Read some garbage and check that the XML parser returns an error:
         let message: String = fs::read_to_string("tests/dmarc_reports/garbage_string.xml")?;
