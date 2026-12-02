@@ -36,21 +36,23 @@ is sent to the server's maillog:
 
 ## Usage
 
+    A milter that discards passing DMARC reports
+    
     Usage: dmarc-report-milter [OPTIONS]
     
     Options:
-    -s, --socket <SOCKET>
-    Socket specification for the milter to listen to.
-              inet:port@host – an IPv4 socket
-              inet6:port@host – an IPv6 socket where port is a numeric port, and host can be either a hostname or an IP address
-              {unix|local}:path – a UNIX domain socket at an absolute file system path
+      -s, --socket <SOCKET>
+              Socket specification for the milter to listen to.
+    
+              inet:port@host – an IPv4 socket OR inet6:port@host – an IPv6 socket where port is a numeric port, and host can be either a hostname or an IP address  OR {unix|local}:path – a UNIX domain socket at an absolute file system path
+    
               [default: inet:3000@localhost]
     
-    -h, --help
-    Print help (see a summary with '-h')
+      -h, --help
+              Print help (see a summary with '-h')
     
-    -V, --version
-    Print version
+      -V, --version
+              Print version
 
 Example:
 

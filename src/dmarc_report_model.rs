@@ -1,6 +1,18 @@
-use serde::{Deserialize, Serialize};
+use serde::de::IntoDeserializer;
+use serde::{Deserialize, Deserializer, Serialize};
 use chrono::{DateTime, Utc};
 use chrono::serde::ts_seconds_option;
+
+/// Deserializes a unit-only enum from the plain text of an XML element, which serde-xml-rs 0.8
+/// otherwise hands to the enum as a map keyed `#text`:
+fn text_element<'de, T, D>(deserializer: D) -> Result<T, D::Error>
+where
+    T: Deserialize<'de>,
+    D: Deserializer<'de>,
+{
+    let text = String::deserialize(deserializer)?;
+    T::deserialize(text.as_str().into_deserializer())
+}
 
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename = "DateRangeType")]
@@ -43,9 +55,13 @@ pub enum DispositionType {
 #[serde(rename = "PolicyPublishedType")]
 pub struct PolicyPublishedType {
     pub domain: String,
+    #[serde(deserialize_with = "text_element")]
     pub adkim: AlignmentType,
+    #[serde(deserialize_with = "text_element")]
     pub aspf: AlignmentType,
+    #[serde(deserialize_with = "text_element")]
     pub p: DispositionType,
+    #[serde(deserialize_with = "text_element")]
     pub sp: DispositionType,
     pub pct: i64,
 }
@@ -71,6 +87,7 @@ pub enum PolicyOverrideType {
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename = "PolicyOverrideReason")]
 pub struct PolicyOverrideReason {
+    #[serde(deserialize_with = "text_element")]
     pub r#type: PolicyOverrideType,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
@@ -79,8 +96,11 @@ pub struct PolicyOverrideReason {
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename = "PolicyEvaluatedType")]
 pub struct PolicyEvaluatedType {
+    #[serde(deserialize_with = "text_element")]
     pub disposition: DispositionType,
+    #[serde(deserialize_with = "text_element")]
     pub dkim: DMARCResultType,
+    #[serde(deserialize_with = "text_element")]
     pub spf: DMARCResultType,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reason: Option<Vec<PolicyOverrideReason>>,
@@ -121,6 +141,7 @@ pub struct DKIMAuthResultType {
     pub domain: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub selector: Option<String>,
+    #[serde(deserialize_with = "text_element")]
     pub result: DKIMResultType,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub human_result: Option<String>,
@@ -142,6 +163,7 @@ pub enum SPFResultType {
 #[serde(rename = "SPFAuthResultType")]
 pub struct SPFAuthResultType {
     pub domain: String,
+    #[serde(deserialize_with = "text_element")]
     pub result: SPFResultType,
 }
 
