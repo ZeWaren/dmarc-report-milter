@@ -50,7 +50,7 @@ assert(err == nil, err)
 
 local err = mt.eom(conn)
 assert(err == nil, err)
-assert(mt.getreply(conn) == SMFIR_ACCEPT)
+assert(mt.getreply(conn) == SMFIR_CONTINUE)
 
 local err = mt.disconnect(conn)
 assert(err == nil, err)

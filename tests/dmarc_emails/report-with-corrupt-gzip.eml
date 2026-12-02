@@ -1,0 +1,14 @@
+Return-Path: <noreply-dmarc-support@example.org>
+Delivered-To: dmarc-reports@example.net
+Date: Sun, 13 Oct 2024 16:59:59 -0700
+Message-ID: <16441118468373874675@example.org>
+Subject: Report domain: example.net Submitter: example.org Report-ID: 16441118468373874675
+From: noreply-dmarc-support@example.org
+To: postmaster@example.net
+Content-Type: application/gzip;
+	name="example.org!example.net!1728777600!1728863999.xml.gz"
+Content-Disposition: attachment;
+	filename="example.org!example.net!1728777600!1728863999.xml.gz"
+Content-Transfer-Encoding: base64
+
+dGhpcyBwYXlsb2FkIGlzIG5vdCBhIGd6aXAgZmlsZSBhdCBhbGw=

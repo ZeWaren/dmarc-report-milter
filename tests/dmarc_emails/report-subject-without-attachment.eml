@@ -1,0 +1,11 @@
+Return-Path: <noreply@example.org>
+Received: from mail.example.org (mail.example.org [203.0.113.7])
+	by jambon.example.net (Postfix) with ESMTP id 9B1F0A1B2C
+	for <dmarc-reports@example.net>; Mon, 14 Oct 2024 11:40:04 +0200 (CEST)
+From: postmaster@example.org
+To: dmarc-reports@example.net
+Message-ID: <20241014094004.9B1F0A1B2C@example.org>
+Subject: Report Domain: example.net Submitter: google.com Report-ID: 16441118468373874675
+Content-Type: text/plain; charset="utf-8"
+
+No report is attached to this message, it only mentions a report subject.

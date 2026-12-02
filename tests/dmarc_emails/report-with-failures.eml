@@ -1,0 +1,26 @@
+Return-Path: <noreply-dmarc-support@example.org>
+Received: from mail.example.org (mail.example.org [203.0.113.7])
+	by jambon.example.net (Postfix) with ESMTP id 4E985179207
+	for <postmaster@example.net>; Mon, 14 Oct 2024 11:40:04 +0200 (CEST)
+Date: Sun, 13 Oct 2024 16:59:59 -0700
+Message-ID: <16441118468373874675@example.org>
+From: noreply-dmarc-support@example.org
+To: postmaster@example.net
+Subject: Report Domain: example.com Submitter: example.org Report-ID: 16441118468373874675
+Content-Type: application/gzip;
+	name="example.org!example.com!1728518400!1728604800.xml.gz"
+Content-Disposition: attachment;
+	filename="example.org!example.com!1728518400!1728604800.xml.gz"
+Content-Transfer-Encoding: base64
+
+H4sIAAAAAAAC/51VTXPbIBC951d4fK+Q5I8qGUL6A9rpoZfeNBgWm1gCBpDt/vsioUTCdqad+GDD
+27fw9mlXxi+XtlmcwDqp1fOyyPLlC3nAAoDvKDsuQlS5p4vjz8uD9+YJofP5nJ1XmbZ7VOZ5gX7/
++P6LHaCly3ey/Df5i1TOU8VgSR4W4YNHCSQowOhtE0MWjLa+bsFTTj2N6BAJ59aKtkB+dr7R+pgx
+3WL0jk7EcKNsCG+pZfG0b61kVjstfMyJhClhvFNyItiq2m6ZEPlarFm+qUohqvJxyx/LDRR8i9HE
+nfKDUKgtVfuZiiGwg70MVX4tq01RrfNQbERSFig+cLb5uuo5/X46HF2f/q4h9Qgb3Uj2pzbdrpHu
+AIlAHSpWBC60NQ1EE0ZsIlF+lC2xGMXFLOCMGPD+d4INsfAKzGNkZqibYDfHDfOk6KvrFxMsNCkw
+Ct9jafeLCE+IaTuvyOrzlYtOd5ZBLQ0p81WWZ0Wxyjbh7AlP+Ux3yveXx0UaHGXAiTZdsJ+n4eip
+dEY76fvWVVpBcHSG3OH3phrqXCAm/s6sEyMhMTox5o6i0A9zM7DkoLwUMozVTaOdoNEGaq+JHodI
+2L7hJvyDDGF1m/ZPGkrTDkA52DtJ88CsgLuSMe38obbgusZfV/KBg//T55Pd0IQ21Za80nanVXD9
+DbjlRhVEhPdGP37D5uoB3UrCN4/xEyJZsJi0vWFB4LD5lLp0dNGttX1inLEwjuMfAvkLHFKFpjEG
+AAA=

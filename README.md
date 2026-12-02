@@ -32,7 +32,10 @@ In a typical report, you might see the following results:
 The goal of this milter is to prevent those happy reports from reaching your inbox. The email is discarded, and an entry
 is sent to the server's maillog:
 
-    Oct 18 16:11:15 mail.example.com dmarc-report-milter[732]: DMARC report for example.net[203.0.113.42] matched 1 messages between 2024-10-13 00:00:00 UTC and 2024-10-13 23:59:59 UTC, and doesn't report any failure.
+The milter never answers `SMFIR_ACCEPT`: doing so would stop the other milters of the chain from seeing the message. It
+only ever discards the reports it judged successful, and continues everything else.
+
+    Oct 18 16:11:15 mail.example.com dmarc-report-milter[732]: DMARC report from "Example Mail Provider" for example.net[203.0.113.42] matched 1 messages between 2024-10-13 00:00:00 UTC and 2024-10-13 23:59:59 UTC, and doesn't report any failure.
 
 ## Usage
 

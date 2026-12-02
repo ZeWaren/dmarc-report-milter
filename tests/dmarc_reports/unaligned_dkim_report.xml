@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<feedback>
+    <report_metadata>
+        <org_name>Example Mail Provider</org_name>
+        <email>dmarc-report@example.org</email>
+        <report_id>1728518400.44</report_id>
+        <date_range>
+            <begin>1728518400</begin>
+            <end>1728604800</end>
+        </date_range>
+    </report_metadata>
+    <policy_published>
+        <domain>lists.example.net</domain>
+        <adkim>r</adkim>
+        <aspf>r</aspf>
+        <p>reject</p>
+        <sp>reject</sp>
+        <pct>100</pct>
+    </policy_published>
+    <record>
+        <row>
+            <source_ip>203.0.113.44</source_ip>
+            <count>1</count>
+            <policy_evaluated>
+                <disposition>none</disposition>
+                <dkim>fail</dkim>
+                <spf>pass</spf>
+            </policy_evaluated>
+        </row>
+        <identifiers>
+            <header_from>lists.example.net</header_from>
+        </identifiers>
+        <auth_results>
+            <dkim>
+                <domain>lists.example.net</domain>
+                <selector>selector2024</selector>
+                <result>pass</result>
+            </dkim>
+            <spf>
+                <domain>lists.example.net</domain>
+                <result>pass</result>
+            </spf>
+        </auth_results>
+    </record>
+</feedback>

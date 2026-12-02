@@ -165,6 +165,7 @@ pub enum SPFResultType {
     Pass,
     Fail,
     SoftFail,
+    Greylist,
     TempError,
     PermError,
 }
@@ -182,6 +183,7 @@ pub struct SPFAuthResultType {
 pub struct AuthResultType {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dkim: Option<Vec<DKIMAuthResultType>>,
+    #[serde(default)]
     pub spf: Vec<SPFAuthResultType>,
 }
 
